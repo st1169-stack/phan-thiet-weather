@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="越南潘切火龙果产地天气看板，自动按越南月份更新实况、预报与气候估算。">
+  <meta name="theme-color" content="#0f766e">
+  <title>越南潘切 · 当月天气看板</title>
+  <style>
+    :root{--accent:#0f766e;--accent-soft:#e7f4f1;--bg:#f5f7f6;--panel:#fff;--text:#172622;--muted:#66756f;--line:#dfe7e3;--rain:#2563eb;--heat:#d95d39;--cool:#0f8a83;--estimate:#f4efe6;--estimate-line:#a67c3d;--shadow:0 8px 30px rgba(23,54,45,.06);--radius:20px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}button{font:inherit}button:focus-visible{outline:3px solid rgba(15,118,110,.35);outline-offset:3px}.wrap{width:min(1180px,calc(100% - 40px));margin:0 auto;padding-bottom:64px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 0}.brand{display:flex;align-items:center;gap:10px;font-weight:700}.brand-mark{width:34px;height:34px;border-radius:10px;background:var(--accent);display:grid;place-items:center;color:#fff;font-size:13px;letter-spacing:.04em}.top-actions{display:flex;align-items:center;gap:8px}.source-pill{font-size:12px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 12px;white-space:nowrap}.source-pill.error{color:#9a5b20;border-color:#ead4b7;background:#fff8ee}.source-pill.syncing{color:var(--accent);border-color:#c9e4dd;background:var(--accent-soft)}.refresh-btn{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--accent);padding:8px 14px;font-size:12px;font-weight:700;cursor:pointer}.refresh-btn:hover{background:var(--accent-soft)}.refresh-btn:disabled{opacity:.55;cursor:wait}.hero{display:grid;grid-template-columns:1.45fr .75fr;gap:24px;padding:24px 0 32px;align-items:stretch}.eyebrow{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}h1{font-size:clamp(30px,4.4vw,54px);line-height:1.12;letter-spacing:-.04em;margin:0 0 16px;font-weight:750}h1 span{color:var(--accent)}.hero-copy{color:var(--muted);max-width:650px;margin:0;font-size:15px}.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.tag{font-size:12px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.7);color:var(--muted)}.live-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;min-height:250px}.live-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.live-label{color:var(--muted);font-size:13px}.live-dot{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-size:12px;font-weight:700}.live-dot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}.live-temp{font-size:clamp(50px,6vw,68px);line-height:1;letter-spacing:-.05em;font-weight:700;margin:16px 0 6px}.live-temp small{font-size:24px;letter-spacing:0;color:var(--muted);font-weight:500}.live-weather{font-size:16px;font-weight:600}.live-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}.live-item{color:var(--muted);font-size:12px}.live-item strong{display:block;color:var(--text);font-size:15px;margin-top:2px;font-weight:600}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}.kpi{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--panel);box-shadow:var(--shadow)}.kpi:first-child{background:var(--accent-soft);border-color:#c9e4dd}.kpi-label{color:var(--muted);font-size:12px;margin-bottom:8px}.kpi-value{font-size:27px;line-height:1.2;font-weight:700;letter-spacing:-.03em}.kpi-value small{font-size:13px;letter-spacing:0;font-weight:500;color:var(--muted)}.kpi-note{color:var(--muted);font-size:12px;margin-top:8px}.section{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px;margin-top:24px;box-shadow:var(--shadow)}.section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:24px}h2{font-size:23px;letter-spacing:-.025em;line-height:1.25;margin:0 0 6px}.sub{color:var(--muted);font-size:13px;margin:0}.filters{display:inline-flex;background:var(--bg);border:1px solid var(--line);padding:4px;border-radius:12px;gap:4px;flex-wrap:wrap}.filter{min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--muted);padding:8px 14px;cursor:pointer;font-size:13px;font-weight:600}.filter.active{background:var(--panel);color:var(--accent);box-shadow:0 2px 8px rgba(23,54,45,.08)}.legend{display:flex;align-items:center;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-bottom:8px}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{display:inline-block;width:16px;height:3px;border-radius:2px;background:var(--heat)}.legend i.low{background:var(--cool)}.legend i.bar{height:9px;width:9px;border-radius:2px;background:var(--rain)}.legend i.zone{height:11px;width:14px;border-radius:2px;background:var(--estimate);border:1px dashed var(--estimate-line)}.chart-shell{position:relative;width:100%;overflow-x:auto}.chart-shell svg{display:block;width:100%;min-width:700px;height:auto}.tooltip{position:absolute;z-index:5;pointer-events:none;background:#172622;color:#fff;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.7;box-shadow:0 8px 24px rgba(0,0,0,.18);max-width:230px;display:none}.tooltip strong{display:block;margin-bottom:2px}.chart-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.phase-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.phase{padding:20px;border:1px solid var(--line);border-radius:16px;position:relative;overflow:hidden}.phase::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent)}.phase.rain::before{background:var(--rain)}.phase.est::before{background:var(--estimate-line)}.phase-date{font-size:12px;color:var(--muted);letter-spacing:.04em}.phase h3{margin:6px 0;font-size:18px;letter-spacing:-.02em}.phase p{margin:0;color:var(--muted);font-size:13px}.insight{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;background:var(--accent-soft);border:1px solid #c9e4dd;border-radius:14px;margin-top:20px}.insight-icon{flex:0 0 auto;width:28px;height:28px;border-radius:8px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}.insight p{margin:0;font-size:13px;color:#28564e}.table-wrap{overflow-x:auto;margin:0 -4px}table{border-collapse:collapse;width:100%;min-width:700px;font-size:13px}th{color:var(--muted);font-weight:500;text-align:left;font-size:12px;padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:12px 10px;border-bottom:1px solid #edf1ef;font-variant-numeric:tabular-nums}tr:last-child td{border-bottom:0}tbody tr:hover{background:#f8faf9}tbody tr.estimate-row{background:#fcfaf6}tbody tr.estimate-row:hover{background:#f7f2e9}.type-badge{display:inline-block;border-radius:6px;padding:3px 7px;font-size:11px;font-weight:600;white-space:nowrap}.type-actual{color:#52615c;background:#edf1ef}.type-forecast{color:var(--accent);background:var(--accent-soft)}.type-estimate{color:#8a632c;background:#f5ead7}.type-pending{color:#66756f;background:#edf1ef}.rain-cell{color:var(--rain);font-weight:600}.prob-track{display:inline-block;width:48px;height:5px;background:#e8eef9;border-radius:4px;vertical-align:middle;margin-right:7px;overflow:hidden}.prob-fill{display:block;height:100%;background:var(--rain);border-radius:4px}.empty{color:var(--muted);padding:32px;text-align:center}.notes{display:grid;grid-template-columns:1fr 1fr;gap:24px}.notes h3{font-size:15px;margin:0 0 10px}.notes p,.notes li{color:var(--muted);font-size:13px}.notes ul{margin:0;padding-left:18px}.notes li+li{margin-top:7px}footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:24px 4px 0;color:var(--muted);font-size:12px}footer strong{color:var(--text);font-weight:600}a{color:var(--accent)}
+    @media(max-width:1024px){.kpis{grid-template-columns:1fr 1fr}.phase-grid{grid-template-columns:1fr}.hero{grid-template-columns:1.25fr .75fr}}
+    @media(max-width:760px){.wrap{width:min(100% - 24px,1180px)}.topbar{padding:16px 0}.source-pill{display:none}.hero{grid-template-columns:1fr;padding-top:16px;gap:16px}.live-card{min-height:0}.section{padding:20px 16px;border-radius:16px;margin-top:16px}.section-head{flex-direction:column;gap:14px}.filters{width:100%}.filter{flex:1;padding:8px 10px}.kpis{grid-template-columns:1fr;gap:12px}.notes{grid-template-columns:1fr;gap:20px}.chart-foot{flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">PT</span> 产地天气观察</div>
+    <div class="top-actions">
+      <div class="source-pill" id="syncStatus" role="status" aria-live="polite">自动更新 · 每30分钟</div>
+      <button class="refresh-btn" id="refreshBtn" type="button" aria-label="立即刷新潘切天气">刷新</button>
+    </div>
+  </header>
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Dragon Fruit Origin · Bình Thuận</div>
+      <h1>越南潘切<br><span id="monthTitle">当月天气看板</span></h1>
+      <p class="hero-copy">面向火龙果采收、分拣与运输安排的整月天气视图。按越南时间自动显示当月：已过日期为历史实况，当前及未来为逐日预报，超出预报范围按近五年同期气候估算。</p>
+      <div class="meta-row">
+        <span class="tag">藩切市 Phan Thiết</span>
+        <span class="tag">10.93°N · 108.10°E</span>
+        <span class="tag" id="updatedTag">正在获取数据…</span>
+      </div>
+    </div>
+    <aside class="live-card" aria-label="当前天气">
+      <div>
+        <div class="live-head"><span class="live-label">当前实况 · 越南时间</span><span class="live-dot" id="liveTime">--:--</span></div>
+        <div class="live-temp" id="liveTemp">--<small>°C</small></div>
+        <div class="live-weather" id="liveWeather">正在获取最新天气</div>
+      </div>
+      <div class="live-grid">
+        <div class="live-item">相对湿度<strong id="liveHumidity">—</strong></div>
+        <div class="live-item">风速<strong id="liveWind">—</strong></div>
+        <div class="live-item">当前降水<strong id="liveRain">—</strong></div>
+        <div class="live-item">数据性质<strong>自动实况</strong></div>
+      </div>
+    </aside>
+  </section>
+  <section class="kpis" aria-label="关键天气指标">
+    <article class="kpi"><div class="kpi-label">下一段降雨</div><div class="kpi-value" id="kpiRain">—</div><div class="kpi-note" id="kpiRainNote">等待预报数据</div></article>
+    <article class="kpi"><div class="kpi-label">预报峰值日降水</div><div class="kpi-value" id="kpiPeak">—</div><div class="kpi-note" id="kpiPeakNote">等待预报数据</div></article>
+    <article class="kpi"><div class="kpi-label">较干作业窗口</div><div class="kpi-value" id="kpiDry">—</div><div class="kpi-note" id="kpiDryNote">等待预报数据</div></article>
+    <article class="kpi"><div class="kpi-label">全月夜间低温</div><div class="kpi-value" id="kpiLow">—</div><div class="kpi-note" id="kpiLowNote">等待数据</div></article>
+  </section>
+  <section class="section">
+    <div class="section-head">
+      <div><h2>气温与降水走势</h2><p class="sub">悬停或轻触日期可查看详情；虚线右侧为历史气候估算。</p></div>
+      <div class="filters" role="group" aria-label="图表时间范围">
+        <button class="filter active" data-range="all" aria-pressed="true" type="button">全月</button>
+        <button class="filter" data-range="forecast" aria-pressed="false" type="button">预报期</button>
+        <button class="filter" data-range="estimate" aria-pressed="false" type="button">估算期</button>
+      </div>
+    </div>
+    <div class="legend"><span><i></i>最高温</span><span><i class="low"></i>最低温</span><span><i class="bar"></i>降水量</span><span><i class="zone"></i>气候估算区间</span></div>
+    <div class="chart-shell" id="chartShell">
+      <svg id="chart" role="img" aria-label="潘切当月每日最高温、最低温与降水量图表" viewBox="0 0 1100 360"></svg>
+      <div class="tooltip" id="tooltip"></div>
+    </div>
+    <div class="chart-foot"><span>左轴：气温 °C　·　右轴：降水量 mm</span><span id="chartSummary">正在加载…</span></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><h2>本月作业节奏</h2><p class="sub" id="phaseSub">根据当月数据自动划分三个阶段。</p></div></div>
+    <div class="phase-grid" id="phaseGrid"></div>
+    <div class="insight"><div class="insight-icon">i</div><p id="insightText">正在分析当月天气…</p></div>
+  </section>
+  <section class="section">
+    <div class="section-head">
+      <div><h2>每日明细</h2><p class="sub">实况、预报与气候估算使用不同底色和标签，避免混淆。</p></div>
+      <div class="filters" role="group" aria-label="明细时间范围">
+        <button class="filter active" data-range="all" aria-pressed="true" type="button">全月</button>
+        <button class="filter" data-range="forecast" aria-pressed="false" type="button">预报期</button>
+        <button class="filter" data-range="estimate" aria-pressed="false" type="button">估算期</button>
+      </div>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>日期</th><th>数据性质</th><th>天气</th><th>最低温</th><th>最高温</th><th>降水量</th><th>降水概率 / 雨天比例</th></tr></thead><tbody id="tableBody"></tbody></table></div>
+  </section>
+  <section class="section notes">
+    <div><h3>怎么读这份看板</h3><ul><li>当前月已过日期：Open-Meteo 历史实况，用于回顾。</li><li>当前及未来预报窗口：Open-Meteo 逐日预报，自动更新。</li><li>预报范围之外：动态取当前年份之前五个完整年份的同月同日气候平均值。</li><li>页面按越南时间（UTC+7）判断月份；跨月后自动切换，无需重新部署。</li></ul></div>
+    <div><h3>估算口径与边界</h3><p>估算段的温度和降水量为近五年同日平均值；“雨天比例”指近五年当天降水达到 1 毫米以上的比例，不是逐日天气预报概率。气候估算不能替代出发前 3—5 天的预报。网络异常时优先展示该月上次成功缓存。</p></div>
+  </section>
+  <footer><span><strong>数据来源：</strong><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> 预报及历史再分析数据</span><span>查询点：越南藩切市 · <span id="lastUpdated">等待更新</span></span></footer>
+</div>
+<script>
+(function () {
+  "use strict";
+  var LAT = 10.92889, LON = 108.10208;
+  var REFRESH_MS = 30 * 60 * 1000;
+  var typeNames = { actual:"历史实况", forecast:"逐日预报", estimate:"气候估算", pending:"估算待更新" };
+  var weatherCodes = {0:"晴朗",1:"大部晴朗",2:"多云",3:"阴",45:"雾",48:"雾凇",51:"小毛毛雨",53:"毛毛雨",55:"毛毛雨",56:"冻毛毛雨",57:"冻毛毛雨",61:"小雨",63:"中雨",65:"大雨",66:"冻雨",67:"冻雨",71:"小雪",73:"中雪",75:"大雪",77:"雪粒",80:"阵雨",81:"阵雨",82:"强阵雨",85:"阵雪",86:"强阵雪",95:"雷阵雨",96:"雷阵雨伴冰雹",99:"强雷阵雨伴冰雹"};
+  var state = { year:0, month:0, rows:[], current:null, today:"", range:"all", requestId:0 };
+  var chart = document.getElementById("chart"), tooltip = document.getElementById("tooltip");
+  var shell = document.getElementById("chartShell"), tableBody = document.getElementById("tableBody");
+  var syncStatus = document.getElementById("syncStatus"), refreshBtn = document.getElementById("refreshBtn");
+  var SVG_NS = "http://www.w3.org/2000/svg";
+  function pad(n) { return String(n).padStart(2,"0"); }
+  function iso(y,m,d) { return y + "-" + pad(m) + "-" + pad(d); }
+  function monthKey(y,m) { return y + "-" + pad(m); }
+  function vnNow() {
+    var parts = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Ho_Chi_Minh",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+    var values = {}; parts.forEach(function(p){ values[p.type] = p.value; });
+    return { year:Number(values.year), month:Number(values.month), day:Number(values.day), iso:iso(values.year,values.month,values.day) };
+  }
+  function daysInMonth(y,m) { return new Date(Date.UTC(y,m,0)).getUTCDate(); }
+  function weatherText(code) { return weatherCodes[code] || "天气"; }
+  function tempText(v) { return v === null || v === undefined || !isFinite(v) ? "—" : Number(v).toFixed(1) + "°C"; }
+  function rainText(v) { return v === null || v === undefined || !isFinite(v) ? "—" : Number(v).toFixed(v === 0 ? 0 : 1) + " mm"; }
+  function setText(id,value) { var node = document.getElementById(id); if (node) node.textContent = value; }
+  function setStatus(text,kind) { syncStatus.textContent = text; syncStatus.className = "source-pill" + (kind ? " " + kind : ""); }
+  function dateLabel(d) { return state.month + "月" + d + "日"; }
+  function localTime(isoTime) { var s = String(isoTime || ""); return s.indexOf("T") >= 0 ? s.slice(11,16) : "--:--"; }
+  function fullDate(isoDate) { var p = String(isoDate || "").slice(0,10).split("-"); return p.length === 3 ? p[0] + "年" + Number(p[1]) + "月" + Number(p[2]) + "日" : "时间未知"; }
+  function cacheKey(y,m,kind) { return "phan-thiet-weather-v2-" + monthKey(y,m) + "-" + kind; }
+  function readCache(y,m,kind) { try { return JSON.parse(localStorage.getItem(cacheKey(y,m,kind)) || "null"); } catch(e) { return null; } }
+  function writeCache(y,m,kind,value) { try { localStorage.setItem(cacheKey(y,m,kind),JSON.stringify(value)); } catch(e) {} }
+  function baseRows(y,m) {
+    var count = daysInMonth(y,m), rows = [];
+    for (var d=1; d<=count; d++) rows.push({day:d,date:iso(y,m,d),type:"pending",weather:"估算待更新",low:null,high:null,rain:null,prob:null});
+    return rows;
+  }
+  function initMonth(y,m) {
+    state.year=y; state.month=m; state.rows=baseRows(y,m); state.current=null; state.range="all";
+    document.title = "越南潘切 · " + y + "年" + m + "月天气看板";
+    setText("monthTitle",y + "年" + m + "月天气看板");
+    document.querySelectorAll(".filter").forEach(function(b){ var on=b.getAttribute("data-range")==="all"; b.classList.toggle("active",on); b.setAttribute("aria-pressed",String(on)); });
+    renderAll();
+  }
+  function validRow(row) { return row && isFinite(row.low) && isFinite(row.high) && isFinite(row.rain); }
+  function mergeWeather(payload) {
+    if (!payload || !payload.current || !payload.daily || !payload.daily.time) throw new Error("invalid weather payload");
+    state.current = payload.current;
+    state.today = String(payload.current.time).slice(0,10);
+    payload.daily.time.forEach(function(date,i) {
+      if (String(date).slice(0,7) !== monthKey(state.year,state.month)) return;
+      var day = Number(String(date).slice(8,10)), row = state.rows[day-1];
+      var past = date < state.today;
+      row.type = past ? "actual" : "forecast";
+      row.weather = weatherText(payload.daily.weather_code[i]);
+      row.low = Number(payload.daily.temperature_2m_min[i]);
+      row.high = Number(payload.daily.temperature_2m_max[i]);
+      row.rain = Number(payload.daily.precipitation_sum[i] || 0);
+      row.prob = past || !payload.daily.precipitation_probability_max ? null : Number(payload.daily.precipitation_probability_max[i]);
+    });
+  }
+  function mergeClimate(climate) {
+    if (!climate || !Array.isArray(climate.days)) return;
+    climate.days.forEach(function(item) {
+      if (!item || item.day < 1 || item.day > state.rows.length) return;
+      var row = state.rows[item.day-1];
+      if (row.type !== "pending") return;
+      row.type = "estimate"; row.weather = item.weather;
+      row.low = item.low; row.high = item.high; row.rain = item.rain; row.prob = item.prob;
+    });
+  }
+  function fetchJSON(url,timeout) {
+    var controller = new AbortController(), timer = setTimeout(function(){controller.abort();},timeout || 20000);
+    return fetch(url,{cache:"no-store",signal:controller.signal}).then(function(res){ if(!res.ok) throw new Error("HTTP "+res.status); return res.json(); }).then(function(v){clearTimeout(timer);return v;},function(e){clearTimeout(timer);throw e;});
+  }
+  function getWeather() {
+    var params = new URLSearchParams({latitude:LAT,longitude:LON,timezone:"Asia/Ho_Chi_Minh",current:"temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m",daily:"weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max",past_days:"40",forecast_days:"16"});
+    return fetchJSON("https://api.open-meteo.com/v1/forecast?"+params.toString());
+  }
+  function getClimate(y,m) {
+    var lastYear = y - 1, firstYear = y - 5, requests = [];
+    for (var year=firstYear; year<=lastYear; year++) {
+      var params = new URLSearchParams({latitude:LAT,longitude:LON,timezone:"Asia/Ho_Chi_Minh",daily:"weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum",start_date:iso(year,m,1),end_date:iso(year,m,daysInMonth(year,m))});
+      requests.push(fetchJSON("https://archive-api.open-meteo.com/v1/archive?"+params.toString(),30000));
+    }
+    return Promise.all(requests).then(function(results) {
+      var days = [];
+      for (var day=1; day<=daysInMonth(y,m); day++) {
+        var lows=[],highs=[],rains=[],wet=0,count=0;
+        results.forEach(function(payload,resultIndex) {
+          var year = firstYear + resultIndex;
+          var daily=payload && payload.daily, idx=daily && daily.time ? daily.time.indexOf(iso(year,m,day)) : -1;
+          if (!daily || idx<0) return;
+          var low=Number(daily.temperature_2m_min[idx]), high=Number(daily.temperature_2m_max[idx]), rain=Number(daily.precipitation_sum[idx] || 0);
+          if (!isFinite(low) || !isFinite(high) || !isFinite(rain)) return;
+          lows.push(low); highs.push(high); rains.push(rain); if(rain>=1) wet++; count++;
+        });
+        if (!count) continue;
+        var avg=function(a){return Math.round(a.reduce(function(s,v){return s+v;},0)/a.length*10)/10;};
+        var rainAvg=avg(rains), prob=Math.round(wet/count*100);
+        days.push({day:day,low:avg(lows),high:avg(highs),rain:rainAvg,prob:prob,weather:rainAvg<0.1?"常年偏干":rainAvg<5?"可能有小雨":"雨量波动较大"});
+      }
+      return {days:days};
+    });
+  }
+  function visibleRows() { return state.rows.filter(function(d){ return state.range==="all" || (state.range==="forecast" ? d.type==="forecast" : d.type==="estimate"); }); }
+  function svgEl(name,attrs,text) { var node=document.createElementNS(SVG_NS,name); Object.keys(attrs||{}).forEach(function(k){node.setAttribute(k,attrs[k]);}); if(text!==undefined) node.textContent=text; return node; }
+  function drawChart() {
+    chart.textContent="";
+    var rows=visibleRows(), W=1100,H=360,left=56,right=58,top=30,bottom=48,plotW=W-left-right,plotH=H-top-bottom;
+    if (!rows.length) { chart.appendChild(svgEl("text",{x:W/2,y:H/2,fill:"#66756f","font-size":"14","text-anchor":"middle"},"当前范围暂无数据")); setText("chartSummary","当前范围暂无数据"); return; }
+    var maxRain=Math.max.apply(null,rows.map(function(d){return d.rain===null?0:d.rain;}).concat([2])); maxRain=Math.ceil(maxRain/2)*2;
+    function x(i){return left+(rows.length===1?plotW/2:i*plotW/(rows.length-1));}
+    function yt(t){return top+(38-t)/20*plotH;}
+    function yr(v){return top+plotH-v/maxRain*plotH;}
+    var defs=svgEl("defs"), gradient=svgEl("linearGradient",{id:"areaGradient",x1:"0",y1:"0",x2:"0",y2:"1"});
+    gradient.appendChild(svgEl("stop",{offset:"0%","stop-color":"#d95d39","stop-opacity":".14"})); gradient.appendChild(svgEl("stop",{offset:"100%","stop-color":"#d95d39","stop-opacity":"0"})); defs.appendChild(gradient); chart.appendChild(defs);
+    var firstEst=rows.findIndex(function(d){return d.type==="estimate";});
+    if(firstEst>=0){var startX=Math.max(left,x(firstEst)-plotW/rows.length/2);chart.appendChild(svgEl("rect",{x:startX,y:top,width:W-right-startX,height:plotH,fill:"#f4efe6",opacity:".72"}));chart.appendChild(svgEl("line",{x1:startX,y1:top,x2:startX,y2:top+plotH,stroke:"#a67c3d","stroke-width":"1","stroke-dasharray":"5 5"}));chart.appendChild(svgEl("text",{x:startX+10,y:top+18,fill:"#8a632c","font-size":"11"},"气候估算区间"));}
+    [20,24,28,32,36].forEach(function(t){var y=yt(t);chart.appendChild(svgEl("line",{x1:left,y1:y,x2:W-right,y2:y,stroke:"#e7ece9","stroke-width":"1"}));chart.appendChild(svgEl("text",{x:left-10,y:y+4,fill:"#7b8983","font-size":"11","text-anchor":"end"},t+"°"));});
+    [0,maxRain/2,maxRain].forEach(function(v){chart.appendChild(svgEl("text",{x:W-right+10,y:yr(v)+4,fill:"#7b8983","font-size":"11"},String(v)));});
+    chart.appendChild(svgEl("text",{x:left,y:14,fill:"#7b8983","font-size":"10"},"气温 °C")); chart.appendChild(svgEl("text",{x:W-right,y:14,fill:"#7b8983","font-size":"10","text-anchor":"end"},"降水 mm"));
+    var barW=Math.max(5,Math.min(15,plotW/rows.length*.42));
+    rows.forEach(function(d,i){if(d.rain===null)return;var h=d.rain/maxRain*plotH;chart.appendChild(svgEl("rect",{x:x(i)-barW/2,y:yr(d.rain),width:barW,height:Math.max(h,d.rain>0?1.5:0),rx:2,fill:"#2563eb",opacity:d.type==="estimate"?".38":".72"}));});
+    function linePath(key,yFn){var path="",open=false;rows.forEach(function(d,i){if(!isFinite(d[key])){open=false;return;}path+=(open?"L":"M")+x(i).toFixed(2)+","+yFn(d[key]).toFixed(2)+" ";open=true;});return path;}
+    var highPath=linePath("high",yt); if(highPath && rows.every(function(d){return isFinite(d.high);})){chart.appendChild(svgEl("path",{d:highPath+" L"+x(rows.length-1)+","+(top+plotH)+" L"+x(0)+","+(top+plotH)+" Z",fill:"url(#areaGradient)"}));}
+    [["high","#d95d39","2.6"],["low","#0f8a83","2.2"]].forEach(function(series){var path=linePath(series[0],yt);if(path)chart.appendChild(svgEl("path",{d:path,fill:"none",stroke:series[1],"stroke-width":series[2],"stroke-linecap":"round","stroke-linejoin":"round"}));if(firstEst>=0){var pts="",open=false;rows.slice(firstEst).forEach(function(d,j){if(!isFinite(d[series[0]])){open=false;return;}pts+=(open?"L":"M")+x(j+firstEst)+","+yt(d[series[0]])+" ";open=true;});if(pts)chart.appendChild(svgEl("path",{d:pts,fill:"none",stroke:series[1],"stroke-width":series[2],"stroke-dasharray":"6 5","stroke-linecap":"round"}));}});
+    rows.forEach(function(d,i){
+      if(rows.length<=16||d.day%2===1||d.day===daysInMonth(state.year,state.month)) chart.appendChild(svgEl("text",{x:x(i),y:H-18,fill:"#7b8983","font-size":"11","text-anchor":"middle"},d.day+"日"));
+      var hit=svgEl("rect",{x:x(i)-Math.max(8,plotW/rows.length/2),y:top,width:Math.max(16,plotW/rows.length),height:plotH,fill:"transparent",tabindex:"0",role:"button","aria-label":dateLabel(d.day)+"，"+d.weather+"，"+tempText(d.low)+"到"+tempText(d.high)});
+      function show(){tooltip.textContent="";var title=document.createElement("strong");title.textContent=dateLabel(d.day)+" · "+typeNames[d.type];var l1=document.createElement("div");l1.textContent=d.weather+"　"+tempText(d.low)+"～"+tempText(d.high);var l2=document.createElement("div");l2.textContent="降水 "+rainText(d.rain)+(d.prob===null?"":"　"+(d.type==="estimate"?"雨天比例 ":"降水概率 ")+d.prob+"%");tooltip.appendChild(title);tooltip.appendChild(l1);tooltip.appendChild(l2);tooltip.style.display="block";var sr=shell.getBoundingClientRect(),hr=hit.getBoundingClientRect(),tx=hr.left-sr.left+hr.width/2,ty=Math.max(4,hr.top-sr.top+12);tooltip.style.left=Math.min(Math.max(8,tx-tooltip.offsetWidth/2),shell.clientWidth-tooltip.offsetWidth-8)+"px";tooltip.style.top=ty+"px";}
+      function hide(){tooltip.style.display="none";}
+      hit.addEventListener("mouseenter",show);hit.addEventListener("focus",show);hit.addEventListener("mouseleave",hide);hit.addEventListener("blur",hide);hit.addEventListener("click",show);chart.appendChild(hit);
+    });
+    var forecasts=state.rows.filter(function(d){return d.type==="forecast";}),estimates=state.rows.filter(function(d){return d.type==="estimate";}),actuals=state.rows.filter(function(d){return d.type==="actual";});
+    var forecastLabel=forecasts.length?"预报 "+forecasts.length+" 天 · "+dateLabel(forecasts[0].day).replace("月",".").replace("日","")+"—"+forecasts[forecasts.length-1].day+"日":"暂无预报";
+    var estimateLabel=estimates.length?"估算 "+estimates.length+" 天":"估算待更新";
+    setText("chartSummary",state.range==="all"?"全月 "+state.rows.length+" 天 · 实况 "+actuals.length+" 天 · "+forecastLabel+" · "+estimateLabel:state.range==="forecast"?forecastLabel:"气候估算 · "+estimates.length+" 天");
+    document.querySelectorAll('[data-range="forecast"]').forEach(function(b){b.textContent=forecasts.length?"预报期 "+forecasts[0].day+"—"+forecasts[forecasts.length-1].day+" 日":"预报期";});
+    document.querySelectorAll('[data-range="estimate"]').forEach(function(b){b.textContent=estimates.length?"估算期 "+estimates[0].day+"—"+estimates[estimates.length-1].day+" 日":"估算期";});
+  }
+  function drawTable() {
+    tableBody.textContent="";var rows=visibleRows();
+    if(!rows.length){var tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=7;td.className="empty";td.textContent="当前范围暂无数据";tr.appendChild(td);tableBody.appendChild(tr);return;}
+    rows.forEach(function(d){var tr=document.createElement("tr");if(d.type==="estimate")tr.className="estimate-row";var values=[dateLabel(d.day),null,d.weather,tempText(d.low),tempText(d.high),null,null];values.forEach(function(value,index){var td=document.createElement("td");if(index===1){var badge=document.createElement("span");badge.className="type-badge type-"+d.type;badge.textContent=typeNames[d.type];td.appendChild(badge);}else if(index===5){td.className="rain-cell";td.textContent=rainText(d.rain);}else if(index===6){if(d.prob===null)td.textContent="—";else{var track=document.createElement("span");track.className="prob-track";var fill=document.createElement("span");fill.className="prob-fill";fill.style.width=d.prob+"%";track.appendChild(fill);td.appendChild(track);td.appendChild(document.createTextNode(d.prob+"%"));}}else td.textContent=value;tr.appendChild(td);});tableBody.appendChild(tr);});
+  }
+  function shortDate(day) { return state.month+"."+pad(day); }
+  function updateKpis() {
+    var forecasts=state.rows.filter(function(d){return d.type==="forecast";}),nextRain=forecasts.filter(function(d){return d.rain>=0.2||d.prob>=50;})[0];
+    setText("kpiRain",nextRain?shortDate(nextRain.day):"暂无");setText("kpiRainNote",nextRain?nextRain.day+" 日起留意降雨 · 概率 "+(nextRain.prob===null?"未知":nextRain.prob+"%"):"当前预报窗口无明显降雨");
+    var peak=forecasts.slice().sort(function(a,b){return b.rain-a.rain;})[0];setText("kpiPeak",peak?Number(peak.rain).toFixed(1)+" mm":"暂无");setText("kpiPeakNote",peak?state.month+" 月 "+peak.day+" 日 · 降水概率 "+(peak.prob===null?"未知":peak.prob+"%"):"当前暂无预报数据");
+    var best=null,start=null,prev=null;forecasts.forEach(function(d){var dry=d.rain<0.2&&(d.prob===null||d.prob<50);if(dry&&(prev===null||d.day!==prev+1))start=d.day;if(dry&&(!best||d.day-start+1>best.length))best={start:start,end:d.day,length:d.day-start+1};prev=d.day;});
+    setText("kpiDry",best?shortDate(best.start)+(best.end!==best.start?"—"+best.end:""):"暂无");setText("kpiDryNote",best?"连续 "+best.length+" 天降水较少，适合安排采收运输":"当前预报窗口无明显连续干期");
+    var valid=state.rows.filter(validRow),lowest=valid.slice().sort(function(a,b){return a.low-b.low;})[0];setText("kpiLow",lowest?tempText(lowest.low):"—");setText("kpiLowNote",lowest?"最低值 · "+dateLabel(lowest.day)+"（"+typeNames[lowest.type]+"）":"等待数据");
+  }
+  function updateCurrent() {
+    var c=state.current;if(!c)return;document.getElementById("liveTemp").innerHTML=Number(c.temperature_2m).toFixed(1)+"<small>°C</small>";setText("liveWeather",weatherText(c.weather_code)+" · 体感 "+Number(c.apparent_temperature).toFixed(1)+"°C");setText("liveTime",localTime(c.time));setText("liveHumidity",Number(c.relative_humidity_2m)+"%");setText("liveWind",Number(c.wind_speed_10m).toFixed(1)+" km/h");setText("liveRain",Number(c.precipitation||0).toFixed(1)+" mm");setText("updatedTag","更新于 "+c.time.slice(0,10)+" "+localTime(c.time));setText("lastUpdated",fullDate(c.time)+" "+localTime(c.time)+" 自动更新");
+  }
+  function phaseAdvice(rows) {
+    var valid=rows.filter(validRow);if(!valid.length)return {title:"等待数据",text:"该阶段数据尚未获取，请稍后刷新。"};
+    var rainy=valid.filter(function(d){return d.rain>=1||d.prob>=60;}).length,wet=valid.reduce(function(s,d){return s+d.rain;},0),avgHigh=valid.reduce(function(s,d){return s+d.high;},0)/valid.length;
+    var title=rainy>=Math.ceil(valid.length/3)?"降雨偏多，优先避雨":wet<valid.length*.2?"以干为主，安排采收":"天气波动，灵活排产";
+    var text="阶段内 "+rainy+"/"+valid.length+" 天有明显降雨迹象，累计降水约 "+wet.toFixed(1)+" mm，平均最高 "+avgHigh.toFixed(1)+"°C。"+(rainy?"露天装车注意避雨，采后及时通风。":"适合安排采摘、分拣与运输，仍应关注果面干燥。");
+    return {title:title,text:text};
+  }
+  function renderPhases() {
+    var grid=document.getElementById("phaseGrid");grid.textContent="";var count=state.rows.length,edges=[1,Math.ceil(count/3)+1,Math.ceil(count*2/3)+1,count+1];
+    for(var i=0;i<3;i++){var rows=state.rows.slice(edges[i]-1,edges[i+1]-1),advice=phaseAdvice(rows),article=document.createElement("article");article.className="phase"+(i===2?" est":advice.text.indexOf("明显降雨")>=0&&advice.text.indexOf("0/")!==0?" rain":"");var date=document.createElement("div");date.className="phase-date";date.textContent=shortDate(edges[i])+"—"+String(edges[i+1]-1).padStart(2,"0");var h3=document.createElement("h3");h3.textContent=advice.title;var p=document.createElement("p");p.textContent=advice.text;article.appendChild(date);article.appendChild(h3);article.appendChild(p);grid.appendChild(article);}
+    var valid=state.rows.filter(validRow);if(!valid.length){setText("insightText","数据加载后，这里会自动给出当月作业提示。");return;}var lows=valid.map(function(d){return d.low;}),highs=valid.map(function(d){return d.high;}),delta=Math.max.apply(null,highs)-Math.min.apply(null,lows);setText("insightText","产地提示：当月记录温度范围约 "+Math.min.apply(null,lows).toFixed(1)+"～"+Math.max.apply(null,highs).toFixed(1)+"°C。关注夜间通风与果面结露；估算仅作排产参考，发货前 3—5 天请复核逐日预报。");
+  }
+  function renderAll() { updateCurrent();updateKpis();drawChart();drawTable();renderPhases(); }
+  function setRange(next) { state.range=next;document.querySelectorAll(".filter").forEach(function(b){var on=b.getAttribute("data-range")===next;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));});tooltip.style.display="none";drawChart();drawTable(); }
+  document.querySelectorAll(".filter").forEach(function(b){b.addEventListener("click",function(){setRange(b.getAttribute("data-range"));});});
+  window.addEventListener("resize",function(){tooltip.style.display="none";});
+  function applyCache(y,m) {
+    var weather=readCache(y,m,"weather"),climate=readCache(y,m,"climate");
+    if(weather&&weather.payload){try{mergeWeather(weather.payload);if(climate)mergeClimate(climate);renderAll();return true;}catch(e){}}
+    return false;
+  }
+  function refresh() {
+    var now=vnNow();
+    if(now.year!==state.year||now.month!==state.month){initMonth(now.year,now.month);applyCache(now.year,now.month);setStatus("已切换到 "+now.month+" 月 · 正在更新","syncing");}
+    var y=state.year,m=state.month,requestId=++state.requestId;
+    refreshBtn.disabled=true;refreshBtn.textContent="更新中";setStatus("正在更新…","syncing");
+    getWeather().then(function(payload){
+      if(requestId!==state.requestId||y!==state.year||m!==state.month)return;
+      mergeWeather(payload);writeCache(y,m,"weather",{savedAt:Date.now(),payload:payload});renderAll();
+      return getClimate(y,m).then(function(climate){if(requestId!==state.requestId||y!==state.year||m!==state.month)return;mergeClimate(climate);writeCache(y,m,"climate",climate);renderAll();setStatus("已更新 "+localTime(payload.current.time)+" · 每30分钟刷新","");}).catch(function(){if(requestId===state.requestId)setStatus("预报已更新 · 估算暂不可用","error");});
+    }).catch(function(){
+      if(requestId!==state.requestId)return;var cached=applyCache(y,m);setStatus(cached?"更新失败 · 显示该月缓存":"更新失败 · 请检查网络","error");setText("lastUpdated",cached?"显示该月上次成功缓存":"暂未成功获取数据");
+    }).then(function(){if(requestId===state.requestId){refreshBtn.disabled=false;refreshBtn.textContent="刷新";}});
+  }
+  refreshBtn.addEventListener("click",refresh);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)refresh();});
+  var initial=vnNow();initMonth(initial.year,initial.month);if(!applyCache(initial.year,initial.month))setStatus("正在加载当月天气…","syncing");refresh();setInterval(refresh,REFRESH_MS);
+})();
+</script>
+</body>
+</html>
