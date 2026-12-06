@@ -299,7 +299,7 @@
     var forecasts=state.rows.filter(function(d){return d.type==="forecast";}),nextRain=forecasts.filter(function(d){return d.rain>=0.2||d.prob>=50;})[0];
     setText("kpiRain",nextRain?shortDate(nextRain.day):"暂无");setText("kpiRainNote",nextRain?nextRain.day+" 日起留意降雨 · 概率 "+(nextRain.prob===null?"未知":nextRain.prob+"%"):"当前预报窗口无明显降雨");
     var peak=forecasts.slice().sort(function(a,b){return b.rain-a.rain;})[0];setText("kpiPeak",peak?Number(peak.rain).toFixed(1)+" mm":"暂无");setText("kpiPeakNote",peak?state.month+" 月 "+peak.day+" 日 · 降水概率 "+(peak.prob===null?"未知":peak.prob+"%"):"当前暂无预报数据");
-    var best=null,start=null,prev=null;forecasts.forEach(function(d){var dry=d.rain<0.2&&(d.prob===null||d.prob<50);if(dry&&(prev===null||d.day!==prev+1))start=d.day;if(dry&&(!best||d.day-start+1>best.length))best={start:start,end:d.day,length:d.day-start+1};prev=d.day;});
+    var best=null,start=null,runLength=0,prev=null;forecasts.forEach(function(d){var dry=d.rain<0.2&&(d.prob===null||d.prob<50);if(!dry){start=null;runLength=0;}else{if(start===null||prev===null||d.day!==prev+1){start=d.day;runLength=0;}runLength++;if(!best||runLength>best.length)best={start:start,end:d.day,length:runLength};}prev=d.day;});
     setText("kpiDry",best?shortDate(best.start)+(best.end!==best.start?"—"+best.end:""):"暂无");setText("kpiDryNote",best?"连续 "+best.length+" 天降水较少，适合安排采收运输":"当前预报窗口无明显连续干期");
     var valid=state.rows.filter(validRow),lowest=valid.slice().sort(function(a,b){return a.low-b.low;})[0];setText("kpiLow",lowest?tempText(lowest.low):"—");setText("kpiLowNote",lowest?"最低值 · "+dateLabel(lowest.day)+"（"+typeNames[lowest.type]+"）":"等待数据");
   }
