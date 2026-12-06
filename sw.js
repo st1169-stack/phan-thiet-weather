@@ -1,6 +1,6 @@
 "use strict";
 
-var CACHE_NAME = "phan-thiet-weather-shell-v2";
+var CACHE_NAME = "phan-thiet-weather-shell-v3";
 var SHELL_FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
 
 self.addEventListener("install", function (event) {
